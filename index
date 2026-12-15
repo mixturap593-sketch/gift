@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Секрет для тебя — маленькое приключение</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Marck+Script&display=swap"
+      rel="stylesheet"
+    >
+    <style>
+      
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol {
+        margin: 0;
+        padding: 0;
+      }
+
+      ul,
+      ol {
+        list-style: none;
+      }
+
+      img,
+      video,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+
+      .visually-hidden {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      :root {
+        --bg: #fff2f7;
+        --text: #482c49;
+        --accent: #e48fb0;
+        --accent-2: #f7b8d0;
+        --surface: #fffafd;
+        --border: #efc6d7;
+        --blue: #b9d7e9;
+        --muted: #86677f;
+        --plum: #633c62;
+        --font: "Inter", sans-serif;
+        --script: "Marck Script", cursive;
+        --sm: 0.85rem;
+        --md: 1.25rem;
+        --lg: 2rem;
+        --xl: clamp(3rem, 8vw, 6rem);
+        --r: 24px;
+        --zh: 4;
+        --zm: 10;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        overflow-x: hidden;
+        background:
+          radial-gradient(1200px 600px at 15% -10%, #ffe3ef 0%, transparent 60%),
+          radial-gradient(900px 500px at 110% 10%, #e6f1f8 0%, transparent 55%),
+          var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.6;
+      }
+
+      a,
+      button,
+      input {
+        font: inherit;
+      }
+
+      a,
+      button {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 960px;
+        margin-inline: auto;
+        padding-inline: clamp(1rem, 5vw, 2rem);
+      }
+
+      /* ===== Верхняя панель ===== */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        padding: var(--md) 0;
+        background: rgba(255, 242, 247, 0.7);
+        backdrop-filter: blur(8px);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--md);
+      }
+
+      .brand {
+        color: var(--plum);
+        font-family: var(--script);
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .progress-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .progress-label {
+        color: var(--muted);
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+
+      .progress-bar {
+        width: 90px;
+        height: 7px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #f3d7e4;
+      }
+
+      .progress-fill {
+        width: 20%;
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        transition: width 0.5s ease;
+      }
+
+      /* ===== Hero ===== */
+      .hero {
+        padding: var(--lg) 0 var(--xl);
+        text-align: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        color: var(--plum);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--plum);
+        font-weight: 600;
+        letter-spacing: -0.045em;
+        line-height: 1.12;
+      }
+
+      h1 {
+        max-width: 700px;
+        margin: var(--sm) auto var(--md);
+        font-family: var(--script);
+        font-size: clamp(2.25rem, 7vw, 4.5rem);
+        letter-spacing: -0.02em;
+      }
+
+      .hero-copy {
+        max-width: 550px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.15rem);
+      }
+
+      .hero-art {
+        position: relative;
+        max-width: 630px;
+        aspect-ratio: 16 / 9;
+        margin: var(--lg) auto 0;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        background: linear-gradient(135deg, #cfe6f3 0%, #e9d5e8 55%, #f9d9e6 100%);
+        box-shadow: 0 24px 60px -20px rgba(228, 143, 176, 0.45);
+      }
+
+      .hero-art::before,
+      .hero-art::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: var(--surface);
+        opacity: 0.65;
+        filter: blur(2px);
+      }
+
+      .hero-art::before {
+        width: 42%;
+        aspect-ratio: 1;
+        left: 9%;
+        top: 14%;
+      }
+
+      .hero-art::after {
+        width: 28%;
+        aspect-ratio: 1;
+        right: 13%;
+        bottom: 9%;
+        background: var(--accent);
+        opacity: 0.7;
+      }
+
+      .art-heart {
+        position: absolute;
+        z-index: 1;
+        left: 50%;
+        top: 50%;
+        color: var(--accent);
+        font-size: clamp(4rem, 13vw, 7rem);
+        transform: translate(-50%, -50%) rotate(-8deg);
+        filter: drop-shadow(0 10px 0 rgba(255, 250, 253, 0.45));
+        animation: float 4s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) rotate(-8deg) translateY(0);
+        }
+        50% {
+          transform: translate(-50%, -50%) rotate(-8deg) translateY(-10px);
+        }
+      }
+
+      /* ===== Появление секций ===== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ===== Игра ===== */
+      .game-section {
+        padding-bottom: var(--xl);
+      }
+
+      .game-card {
+        position: relative;
+        padding: clamp(1.3rem, 4vw, 2.5rem);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        background: linear-gradient(180deg, #fffafd 0%, #fff5fa 100%);
+        box-shadow: 0 20px 50px -30px rgba(99, 60, 98, 0.35);
+      }
+
+      .game-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--md);
+        margin-bottom: var(--lg);
+      }
+
+      .game-head h2 {
+        font-family: var(--script);
+        font-size: clamp(1.45rem, 3vw, 2rem);
+        letter-spacing: -0.01em;
+      }
+
+      .step-number {
+        display: grid;
+        flex: 0 0 auto;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #fff;
+        font-weight: 700;
+        box-shadow: 0 8px 18px -6px rgba(228, 143, 176, 0.7);
+      }
+
+      .task-list {
+        display: grid;
+        gap: var(--sm);
+        margin-bottom: var(--lg);
+      }
+
+      .task-list li {
+        display: flex;
+        align-items: center;
+        gap: var(--sm);
+        padding: 0.75rem 1rem;
+        border: 1px solid #f6e3ec;
+        border-radius: 14px;
+        background: #fff;
+        color: var(--muted);
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+
+      .task-list li.done {
+        background: #f9e3ed;
+        color: var(--plum);
+        text-decoration: line-through;
+      }
+
+      .task-list li.current {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(228, 143, 176, 0.18);
+      }
+
+      .task-list li span {
+        display: grid;
+        width: 25px;
+        height: 25px;
+        place-items: center;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        font-size: 0.75rem;
+        transition: all 0.3s ease;
+      }
+
+      .task-list li.done span {
+        border-color: transparent;
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .task-body {
+        animation: fadeUp 0.45s ease both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      #taskText {
+        margin-bottom: var(--md);
+        font-size: 1.05rem;
+      }
+
+      .hint {
+        margin: var(--sm) 0 var(--lg);
+        padding: var(--md);
+        border-left: 4px solid var(--blue);
+        border-radius: 0 var(--r) var(--r) 0;
+        background: #f8edf5;
+        color: var(--muted);
+      }
+
+      .hint strong {
+        color: var(--plum);
+      }
+
+      .answer-row {
+        display: flex;
+        gap: var(--sm);
+      }
+
+      .answer-row input {
+        min-width: 0;
+        flex: 1;
+        min-height: 48px;
+        padding: 0 var(--md);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: #fff;
+        color: var(--text);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .answer-row input:focus {
+        border-color: var(--accent);
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(228, 143, 176, 0.18);
+      }
+
+      .answer-row.shake {
+        animation: shake 0.4s ease;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-6px);
+        }
+        75% {
+          transform: translateX(6px);
+        }
+      }
+
+      .button {
+        min-height: 48px;
+        padding: 0.7rem 1.2rem;
+        border: 0;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #fff;
+        cursor: pointer;
+        font-weight: 600;
+        box-shadow: 0 10px 22px -10px rgba(228, 143, 176, 0.8);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          filter 0.2s ease;
+      }
+
+      .button:hover {
+        filter: brightness(1.04);
+        transform: translateY(-2px);
+        box-shadow: 0 16px 28px -12px rgba(228, 143, 176, 0.9);
+      }
+
+      .button:active {
+        transform: translateY(0) scale(0.98);
+      }
+
+      .button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        filter: grayscale(0.2);
+        transform: none;
+        box-shadow: none;
+      }
+
+      .feedback {
+        min-height: 1.7em;
+        margin-top: var(--sm);
+        color: var(--muted);
+        font-size: 0.92rem;
+        transition: color 0.2s;
+      }
+
+      .feedback.ok {
+        color: #2e8b57;
+      }
+
+      .feedback.err {
+        color: #c0536b;
+      }
+
+      /* ===== Пароль ===== */
+      .password-zone {
+        margin-top: var(--xl);
+        padding-top: var(--lg);
+        border-top: 1px dashed var(--border);
+        text-align: center;
+      }
+
+      .password-zone h2 {
+        margin-bottom: var(--sm);
+        font-family: var(--script);
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
+        letter-spacing: -0.01em;
+      }
+
+      .password-zone p {
+        max-width: 52ch;
+        margin: 0 auto var(--md);
+        color: var(--muted);
+      }
+
+      .password-input {
+        display: block;
+        width: min(100%, 330px);
+        min-height: 52px;
+        margin: 0 auto var(--sm);
+        padding: 0.7rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: #fff;
+        color: var(--text);
+        text-align: center;
+        letter-spacing: 0.12em;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .password-input:focus {
+        border-color: var(--accent);
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(228, 143, 176, 0.18);
+      }
+
+      .footer {
+        padding: var(--lg) 0;
+        color: var(--muted);
+        font-family: var(--script);
+        font-size: 1.1rem;
+        text-align: center;
+      }
+
+      /* ===== Сердечки ===== */
+      .heart-field {
+        position: fixed;
+        inset: 0;
+        z-index: var(--zh);
+        pointer-events: none;
+      }
+
+      .floating-heart {
+        position: absolute;
+        bottom: -2rem;
+        color: var(--accent);
+        opacity: 0;
+        animation: rise 5s ease-in forwards;
+      }
+
+      @keyframes rise {
+        0% {
+          opacity: 0;
+          transform: translateY(0) rotate(0);
+        }
+        15% {
+          opacity: 0.8;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-105vh) rotate(25deg);
+        }
+      }
+
+      /* ===== Финал ===== */
+      .celebration {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: var(--zm);
+        place-items: center;
+        padding: var(--lg);
+        background: rgba(72, 44, 73, 0.28);
+        backdrop-filter: blur(4px);
+      }
+
+      .celebration.show {
+        display: grid;
+      }
+
+      .celebration-card {
+        position: relative;
+        width: min(100%, 560px);
+        padding: clamp(2rem, 7vw, 4rem) var(--lg);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        background: var(--surface);
+        text-align: center;
+        box-shadow: 0 40px 80px -30px rgba(72, 44, 73, 0.5);
+        animation: appear 0.65s ease both;
+      }
+
+      .celebration-card::before {
+        content: "✦";
+        position: absolute;
+        top: 8%;
+        left: 10%;
+        color: var(--blue);
+        font-size: 2.5rem;
+      }
+
+      .celebration-card::after {
+        content: "✧";
+        position: absolute;
+        right: 10%;
+        bottom: 8%;
+        color: var(--accent);
+        font-size: 3rem;
+      }
+
+      .big-heart {
+        margin-bottom: var(--md);
+        color: var(--accent);
+        font-size: clamp(4rem, 16vw, 7rem);
+        line-height: 1;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+
+      .celebration-card h2 {
+        margin-bottom: var(--md);
+        font-family: var(--script);
+        font-size: clamp(2rem, 7vw, 3.3rem);
+        letter-spacing: -0.01em;
+      }
+
+      .celebration-card p {
+        color: var(--muted);
+      }
+
+      .close-button {
+        margin-top: var(--lg);
+        background: linear-gradient(135deg, var(--blue), #d6e8f2);
+        color: var(--plum);
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: scale(0.82) rotate(-3deg);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) rotate(0);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.12);
+        }
+      }
+
+      .celebration.closing .celebration-card {
+        animation: card-out 0.45s ease forwards;
+      }
+
+      @keyframes card-out {
+        to {
+          opacity: 0;
+          transform: scale(0.9) translateY(10px);
+        }
+      }
+
+      /* ===== Объятия ===== */
+      .hug-scene {
+        position: fixed;
+        inset: 0;
+        z-index: calc(var(--zm) + 1);
+        display: none;
+        place-items: center;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .hug-scene.show {
+        display: grid;
+      }
+
+      .hug-heart {
+        position: absolute;
+        top: 50%;
+        color: var(--accent);
+        font-size: clamp(3.5rem, 12vw, 6rem);
+        line-height: 1;
+        opacity: 0;
+        filter: drop-shadow(0 8px 14px rgba(228, 143, 176, 0.45));
+      }
+
+      .hug-heart.left {
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation: hug-left 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+
+      .hug-heart.right {
+        left: 50%;
+        color: var(--plum);
+        transform: translate(-50%, -50%);
+        animation: hug-right 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+
+      @keyframes hug-left {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -50%) translateX(-42vw) rotate(-18deg) scale(0.7);
+        }
+        30% {
+          opacity: 1;
+        }
+        55% {
+          transform: translate(-50%, -50%) translateX(-8%) rotate(-6deg) scale(1.05);
+        }
+        62% {
+          transform: translate(-50%, -50%) translateX(0) rotate(0) scale(1.15);
+        }
+        100% {
+          opacity: 1;
+          transform: translate(-50%, -50%) translateX(0) rotate(0) scale(1.1);
+        }
+      }
+
+      @keyframes hug-right {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -50%) translateX(42vw) rotate(18deg) scale(0.7);
+        }
+        30% {
+          opacity: 1;
+        }
+        55% {
+          transform: translate(-50%, -50%) translateX(8%) rotate(6deg) scale(1.05);
+        }
+        62% {
+          transform: translate(-50%, -50%) translateX(0) rotate(0) scale(1.15);
+        }
+        100% {
+          opacity: 1;
+          transform: translate(-50%, -50%) translateX(0) rotate(0) scale(1.1);
+        }
+      }
+
+      .hug-flash {
+        position: absolute;
+        width: 30vmin;
+        height: 30vmin;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.95) 0%,
+          rgba(228, 143, 176, 0.55) 45%,
+          transparent 70%
+        );
+        opacity: 0;
+        animation: flash 0.9s ease-out 0.95s forwards;
+      }
+
+      @keyframes flash {
+        0% {
+          opacity: 0;
+          transform: scale(0.2);
+        }
+        35% {
+          opacity: 1;
+          transform: scale(1.15);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(2);
+        }
+      }
+
+      .hug-text {
+        position: absolute;
+        top: 64%;
+        left: 50%;
+        color: var(--plum);
+        font-size: clamp(1.1rem, 3vw, 1.5rem);
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translate(-50%, 10px);
+        animation: hug-text-in 0.7s ease 1.35s forwards;
+      }
+
+      @keyframes hug-text-in {
+        to {
+          opacity: 1;
+          transform: translate(-50%, 0);
+        }
+      }
+
+      .hug-spark {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        color: var(--blue);
+        font-size: 1.1rem;
+        opacity: 0;
+        animation: spark 1s ease-out forwards;
+      }
+
+      @keyframes spark {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.4);
+        }
+        40% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2);
+        }
+      }
+
+      .celebration.hide {
+        animation: overlay-out 0.5s ease forwards;
+      }
+
+      @keyframes overlay-out {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+
+      /* ===== Комплименты ===== */
+      .compliment-section {
+        display: flex;
+        justify-content: center;
+        margin-top: var(--xl);
+        padding: clamp(4rem, 14vw, 9rem) var(--md);
+      }
+
+      .compliment-btn {
+        padding: 1rem 2.2rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--plum);
+        cursor: pointer;
+        font-size: clamp(1rem, 2.4vw, 1.15rem);
+        font-weight: 600;
+        box-shadow: 0 8px 24px rgba(228, 143, 176, 0.25);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          background 0.25s ease;
+      }
+
+      .compliment-btn:hover {
+        background: #fff;
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 14px 32px rgba(228, 143, 176, 0.35);
+      }
+
+      .compliment-btn:active {
+        transform: translateY(-1px) scale(0.99);
+      }
+
+      .compliment-btn:disabled {
+        cursor: default;
+        opacity: 0.7;
+      }
+
+      .compliment-layer {
+        position: fixed;
+        inset: 0;
+        z-index: calc(var(--zm) + 2);
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .compliment-bubble {
+        position: absolute;
+        left: 50%;
+        bottom: 18vh;
+        max-width: min(90vw, 520px);
+        padding: 0.6rem 1.4rem;
+        color: var(--bubble-color, var(--plum));
+        font-family: var(--script);
+        font-size: clamp(1.5rem, 5vw, 2.6rem);
+        line-height: 1.25;
+        text-align: center;
+        white-space: normal;
+        text-shadow: 0 2px 12px rgba(255, 250, 253, 0.9);
+        opacity: 0;
+        transform: translate(-50%, 0) scale(0.6);
+        animation: compliment-fly 3.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+
+      @keyframes compliment-fly {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, 30px) scale(0.6) rotate(-4deg);
+        }
+        15% {
+          opacity: 1;
+          transform: translate(-50%, 0) scale(1.05) rotate(1deg);
+        }
+        30% {
+          transform: translate(-50%, -10px) scale(1) rotate(0);
+        }
+        75% {
+          opacity: 1;
+          transform: translate(-50%, -80px) scale(1) rotate(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -140px) scale(0.92) rotate(2deg);
+        }
+      }
+
+      /* ===== Мобильные ===== */
+      @media (max-width: 560px) {
+        .answer-row {
+          flex-direction: column;
+        }
+
+        .answer-row .button {
+          width: 100%;
+        }
+
+        .game-head {
+          margin-bottom: var(--md);
+        }
+
+        .progress-bar {
+          width: 60px;
+        }
+      }
+            /* ===== Боковые декоративные поля ===== */
+      .side-decor {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .side-decor span {
+        position: absolute;
+        color: var(--accent);
+        opacity: 0.35;
+        animation: side-float 9s ease-in-out infinite;
+        filter: blur(0.3px);
+      }
+
+      .side-decor span:nth-child(1) {
+        left: 4%;
+        top: 18%;
+        font-size: 2.4rem;
+        color: var(--accent);
+        animation-delay: 0s;
+      }
+
+      .side-decor span:nth-child(2) {
+        left: 7%;
+        top: 62%;
+        font-size: 1.6rem;
+        color: var(--blue);
+        animation-delay: 1.5s;
+      }
+
+      .side-decor span:nth-child(3) {
+        left: 3%;
+        top: 86%;
+        font-size: 2rem;
+        color: var(--accent-2);
+        animation-delay: 3s;
+      }
+
+      .side-decor span:nth-child(4) {
+        right: 4%;
+        top: 14%;
+        font-size: 2.2rem;
+        color: var(--blue);
+        animation-delay: 0.8s;
+      }
+
+      .side-decor span:nth-child(5) {
+        right: 7%;
+        top: 48%;
+        font-size: 2.8rem;
+        color: var(--accent);
+        animation-delay: 2.2s;
+      }
+
+      .side-decor span:nth-child(6) {
+        right: 3%;
+        top: 82%;
+        font-size: 1.8rem;
+        color: var(--accent-2);
+        animation-delay: 4s;
+      }
+
+      .side-decor::before,
+      .side-decor::after {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.5;
+      }
+
+      .side-decor::before {
+        left: -120px;
+        top: 20%;
+        background: radial-gradient(circle, #ffd6e7 0%, transparent 70%);
+      }
+
+      .side-decor::after {
+        right: -120px;
+        top: 55%;
+        background: radial-gradient(circle, #d6eaf5 0%, transparent 70%);
+      }
+
+      @keyframes side-float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-6deg);
+        }
+        50% {
+          transform: translateY(-18px) rotate(6deg);
+        }
+      }
+
+      @media (max-width: 1100px) {
+        .side-decor {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="heart-field" aria-hidden="true"></div>
+    <div class="side-decor" aria-hidden="true">
+      <span>♡</span>
+      <span>✦</span>
+      <span>✧</span>
+      <span>♡</span>
+      <span>✦</span>
+      <span>✧</span>
+    </div>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">для самой любимой ♡</div>
+        <div class="progress-wrap">
+          <span class="progress-label" id="progressLabel">шаг 1 из 5</span>
+          <div class="progress-bar" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <span class="eyebrow">маленькое приключение</span>
+          <h1>У тебя есть одно важное дело</h1>
+          <p class="hero-copy">
+            Пять коротких загадок, несколько улыбок и секрет, который откроется только тебе. Не
+            спеши — здесь всё спрятано с любовью.
+          </p>
+          <div class="hero-art" role="img" aria-label="Пастельная иллюстрация с сердцем">
+            <span class="art-heart" aria-hidden="true">♡</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-section">
+        <div class="container">
+          <div class="game-card reveal">
+            <div class="game-head">
+              <div>
+                <span class="eyebrow">задание</span>
+                <h2 id="taskTitle">Няшки-вкусняшки</h2>
+              </div>
+              <div class="step-number" id="stepNumber">1</div>
+            </div>
+
+            <ul class="task-list" aria-label="Прогресс заданий">
+              <li id="taskItem1"><span>1</span> Моя сладость</li>
+              <li id="taskItem2"><span>2</span> Что же</li>
+              <li id="taskItem3"><span>3</span> Разгадать шифр для внимательных</li>
+              <li id="taskItem4"><span>4</span> Подобрать пароль... А может не подобрать</li>
+              <li id="taskItem5"><span>5</span> Угадать одно слово</li>
+            </ul>
+
+            <div class="task-body" id="taskBody">
+              <p id="taskText">Вспомнить мою любимую сладость</p>
+              <div class="hint">
+                <strong>Подсказка:</strong>
+                <span id="hintText">сама знаешь</span>
+              </div>
+            </div>
+
+            <form class="answer-row" id="taskForm">
+              <label for="taskAnswer" class="visually-hidden">Твой ответ</label>
+              <input id="taskAnswer" type="text" autocomplete="off" placeholder="Твой ответ">
+              <button class="button" type="submit">Проверить</button>
+            </form>
+
+            <p class="feedback" id="feedback" aria-live="polite"></p>
+
+            <div class="password-zone">
+              <h2>Финальный замок</h2>
+              <p>
+                Когда все пять заданий будут отмечены, угадай пароль. Он где-то спрятан.
+              </p>
+              <label for="passwordInput" class="visually-hidden">Секретный пароль</label>
+              <input
+                class="password-input"
+                id="passwordInput"
+                type="text"
+                autocomplete="off"
+                placeholder="секретный пароль"
+                disabled
+              >
+              <button class="button" id="passwordButton" type="button" disabled>
+                Открыть сюрприз
+              </button>
+              <p class="feedback" id="passwordFeedback" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="compliment-section">
+        <button class="compliment-btn" id="complimentBtn" type="button">
+          Нажми, если хочешь приятность ♡
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Сделано специально для моей Лизоньки ✦</div>
+    </footer>
+
+    <div
+      class="celebration"
+      id="celebration"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="celebrationTitle"
+    >
+      <div class="celebration-card">
+        <div class="big-heart" aria-hidden="true">♥</div>
+        <h2 id="celebrationTitle">Ты разгадала меня</h2>
+        <p>
+          Правильный пароль — это моя любовь к тебе. Спасибо, что ты есть у меня. Хочу прожить с
+          тобой эту жизнь, моя Лизонька♡
+        </p>
+        <button class="button close-button" id="closeCelebration" type="button">
+          Обнять виртуально
+        </button>
+      </div>
+
+      <div class="hug-scene" id="hugScene" aria-hidden="true">
+        <span class="hug-heart left" aria-hidden="true">♡</span>
+        <span class="hug-heart right" aria-hidden="true">♡</span>
+        <span class="hug-flash" aria-hidden="true"></span>
+        <span class="hug-text">Обнимаю крепко-крепко ♡</span>
+      </div>
+    </div>
+
+    <div class="compliment-layer" id="complimentLayer" aria-hidden="true"></div>
+
+    <script>
+      /* ==================== Данные заданий ==================== */
+      const tasks = [
+        {
+          title: "Няшки-вкусняшки",
+          text: "Вспомнить мою любимую сладость",
+          hint: "сама знаешь)",
+          answer: "я",
+        },
+        {
+          title: "Мои мечты)",
+          text: "Что больше всего я хочу делать с тобой?)",
+          hint: "Может что-то интересное?)",
+          answer: "всё",
+        },
+        {
+          title: "Шифр для кисоньки",
+          text: "Расшифруй: 13–32–2–13–32.",
+          hint: "Ответ — то, что хочется говорить чаще всего)",
+          answer: "люблю",
+        },
+        {
+          title: "Пароль Пароль",
+          text: "Найди Пароль",
+          hint: "Он где-то рядом)... Может в другой загадке?)",
+          answer: "LOVE4U143",
+        },
+        {
+          title: "Последняя загадка)",
+          text: "Песня, с которой ты у меня очень ассоциируешься",
+          hint: "1:04",
+          answer: "codependent",
+        },
+      ];
+
+      const SECRET_PASSWORD = "143143";
+      const CHECK_DELAY = 500;
+      const HUG_DURATION = 2600;
+
+      /* ==================== DOM ==================== */
+      const taskTitle = document.getElementById("taskTitle");
+      const taskText = document.getElementById("taskText");
+      const hintText = document.getElementById("hintText");
+      const taskBody = document.getElementById("taskBody");
+      const taskAnswer = document.getElementById("taskAnswer");
+      const taskForm = document.getElementById("taskForm");
+      const feedback = document.getElementById("feedback");
+      const progressLabel = document.getElementById("progressLabel");
+      const progressFill = document.getElementById("progressFill");
+      const stepNumber = document.getElementById("stepNumber");
+      const passwordInput = document.getElementById("passwordInput");
+      const passwordButton = document.getElementById("passwordButton");
+      const passwordFeedback = document.getElementById("passwordFeedback");
+      const celebration = document.getElementById("celebration");
+      const hugScene = document.getElementById("hugScene");
+      const heartField = document.querySelector(".heart-field");
+
+      let current = 0;
+
+      /* ==================== Утилиты ==================== */
+      const normalize = (value) =>
+        value.trim().toLowerCase().replaceAll("ё", "е");
+
+      function updateProgress() {
+        const done = Math.min(current, tasks.length);
+        const total = tasks.length;
+        progressLabel.textContent = `шаг ${Math.min(current + 1, total)} из ${total}`;
+        progressFill.style.width = `${(done / total) * 100}%`;
+      }
+
+      function markCurrentTask() {
+        tasks.forEach((_, index) => {
+          const item = document.getElementById(`taskItem${index + 1}`);
+          item.classList.toggle("current", index === current);
+        });
+      }
+
+      /* ==================== Рендер задания ==================== */
+      function renderTask() {
+        if (current >= tasks.length) return;
+
+        const task = tasks[current];
+
+        taskTitle.textContent = task.title;
+        taskText.textContent = task.text;
+        hintText.textContent = task.hint;
+        stepNumber.textContent = current + 1;
+        taskAnswer.value = "";
+        feedback.textContent = "";
+        feedback.className = "feedback";
+
+        taskBody.style.animation = "none";
+        void taskBody.offsetWidth;
+        taskBody.style.animation = "";
+
+        updateProgress();
+        markCurrentTask();
+
+        taskAnswer.focus({ preventScroll: true });
+      }
+
+      /* ==================== Конфетти-сердечки ==================== */
+      function spawnHearts(count, duration) {
+        for (let i = 0; i < count; i += 1) {
+          const heart = document.createElement("span");
+          heart.className = "floating-heart";
+          heart.textContent = i % 2 ? "♡" : "♥";
+          heart.style.left = `${Math.random() * 100}%`;
+          heart.style.animationDelay = `${Math.random() * 1.8}s`;
+          heart.style.fontSize = `${1 + Math.random() * 1.5}rem`;
+          heartField.appendChild(heart);
+
+          setTimeout(() => heart.remove(), duration);
+        }
+      }
+
+      /* ==================== Проверка ответа ==================== */
+      taskForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const userAnswer = normalize(taskAnswer.value);
+        const correctAnswer = normalize(tasks[current].answer);
+
+        if (userAnswer !== correctAnswer) {
+          feedback.textContent = "Почти… Подумай ещё раз ♡";
+          feedback.className = "feedback err";
+
+          taskForm.classList.remove("shake");
+          void taskForm.offsetWidth;
+          taskForm.classList.add("shake");
+          return;
+        }
+
+        const taskIndex = current;
+
+        document
+          .getElementById(`taskItem${taskIndex + 1}`)
+          .classList.add("done");
+        document
+          .getElementById(`taskItem${taskIndex + 1}`)
+          .querySelector("span").textContent = "✓";
+
+        spawnHearts(6, 4000);
+
+        feedback.textContent =
+          taskIndex < tasks.length - 1
+            ? "Верно! ✦"
+            : "Все задания пройдены! Теперь отгадай секретный пароль";
+        feedback.className = "feedback ok";
+
+        current += 1;
+        updateProgress();
+
+        if (current < tasks.length) {
+          setTimeout(renderTask, CHECK_DELAY);
+        } else {
+          markCurrentTask();
+          passwordInput.disabled = false;
+          passwordButton.disabled = false;
+          passwordInput.focus({ preventScroll: true });
+        }
+      });
+
+      /* ==================== Пароль ==================== */
+      passwordButton.addEventListener("click", () => {
+        if (normalize(passwordInput.value) !== normalize(SECRET_PASSWORD)) {
+          passwordFeedback.textContent = "Поищи лучше) ✦";
+          passwordFeedback.className = "feedback err";
+          return;
+        }
+
+        passwordFeedback.textContent = "";
+        celebration.classList.add("show");
+        spawnHearts(18, 6500);
+      });
+
+      /* ==================== Закрытие финала ==================== */
+      function closeCelebration() {
+        const card = celebration.querySelector(".celebration-card");
+
+        card.style.animation = "card-out 0.4s ease forwards";
+        celebration.classList.add("closing");
+        hugScene.classList.add("show");
+
+        for (let i = 0; i < 10; i += 1) {
+          const spark = document.createElement("span");
+          spark.className = "hug-spark";
+          spark.textContent = i % 2 ? "✦" : "✧";
+
+          const angle = (Math.PI * 2 * i) / 10;
+          const distance = 80 + Math.random() * 60;
+
+          spark.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+          spark.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+          spark.style.animationDelay = "0.9s";
+
+          hugScene.appendChild(spark);
+        }
+
+        setTimeout(() => {
+          celebration.classList.add("hide");
+
+          setTimeout(() => {
+            celebration.classList.remove("show", "closing", "hide");
+            hugScene.classList.remove("show");
+            card.style.animation = "";
+            hugScene.querySelectorAll(".hug-spark").forEach((s) => s.remove());
+          }, 500);
+        }, HUG_DURATION);
+      }
+
+      document
+        .getElementById("closeCelebration")
+        .addEventListener("click", closeCelebration);
+
+      celebration.addEventListener("click", (event) => {
+        if (event.target.id === "celebration") {
+          celebration.classList.remove("show");
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && celebration.classList.contains("show")) {
+          closeCelebration();
+        }
+      });
+
+      /* ==================== Комплименты ==================== */
+      const compliments = [
+        "Ты моя самая красивая ♡",
+        "С тобой даже обычный день — праздник",
+        "Твоя улыбка лечит всё",
+        "Ты прекрасна",
+        "Мне очень повезло с тобой",
+        "Ты — моё любимое место на земле",
+        "Твои глаза — моё вдохновение",
+        "Ты делаешь мир добрее",
+        "С тобой тепло даже в самый холодный день",
+        "Ты — лучшее, что со мной случилось",
+        "Обожаю, как ты смеёшься",
+        "Ты — моя сюсимасюся)",
+        "Ты — моя вселенная",
+        "Рядом с тобой я дома",
+        "Ты заслуживаешь всего самого лучшего",
+        "Ты — мой самый родной человек",
+        "Твоя нежность — это что-то невероятное",
+        "Ты красива без макияжа и без повода",
+        "Мне нравится в тебе всё",
+        "Ты — моя причина улыбаться",
+        "Ты умеешь делать даже мелочи волшебными",
+        "С тобой я хочу быть лучше",
+        "Ты моя самая любимая привычка",
+        "Я горжусь тобой",
+        "Ты — моя тихая радость",
+        "Твой голос — мой любимый звук",
+        "Ты — моя самая приятная мысль",
+        "Каждый день с тобой — подарок",
+        "Ты невероятно милая",
+        "Ты — моя самая большая удача",
+        "Я обожаю твои глаза",
+        "Ты — моё самое любимое «доброе утро»",
+        "С тобой я чувствую себя собой",
+        "Ты — моё вдохновение каждый день",
+        "Ты — моя звёздочка",
+        "Твои сисюлики просто прелесть",
+        "Ты — моя самая любимая песня",
+        "Мне нравится, как ты смотришь на меня",
+        "Ты — моя самая сладкая мысль перед сном",
+        "С тобой даже тишина уютная",
+        "Ты — моя самая красивая случайность",
+        "Ты делаешь меня счастливым",
+        "Обожаю твою искренность",
+        "Ты — моя самая тёплая зима",
+        "Ты — моё самое солнечное лето",
+        "Мне хорошо просто от того, что ты есть",
+        "Ты — моя самая самая самая",
+        "Ты — моя маленькая мышка",
+        "Ты — моя сладкая девочка",
+        "С тобой хочется просыпаться каждый день",
+        "У тебя самая сладкая улыбка",
+        "Я обожаю твой смех",
+        "Ты — моя самая тёплая осень",
+        "Ты — моё солнце",
+        "Ты как рассветы",
+        "Ты как закаты",
+        "Ты так пиздата",
+        "Ты — моя самая любимая мысль",
+        "Ты — моё счастье",
+        "Ты — моя зайка",
+        "Люблю люблю люблю!",
+        "Ты такая ахуенная",
+        "Я больше чем люблю тебя",
+        "Моя Лизонька)",
+        "Хочу тебя",
+        "Хочу с тобой и навсегда",
+        "Обожаю тебя",
+        "Ты — моя енотиха",
+        "Хочу тонуть в твоих глазах",
+        "Моя сладкая жопка",
+        "Я буду любить тебя вечно",
+        "Хочу чувствовать каждый атом тебя",
+        "Ты неописуема",
+        "Ты — моя мотивация",
+        "Хочу к тебе",
+        "Хочу просто обнять тебя",
+        "Так люблю тебя",
+      ];
+
+      const complimentBtn = document.getElementById("complimentBtn");
+      const complimentLayer = document.getElementById("complimentLayer");
+      const bubbleColors = ["#B22222", "#FF69B4", "#FF7F50", "#EE82EE", "#D2691E"];
+
+      let lastCompliment = -1;
+      let complimentBusy = false;
+
+      complimentBtn.addEventListener("click", () => {
+        if (complimentBusy) return;
+        complimentBusy = true;
+
+        let index;
+        do {
+          index = Math.floor(Math.random() * compliments.length);
+        } while (index === lastCompliment && compliments.length > 1);
+        lastCompliment = index;
+
+        const bubble = document.createElement("div");
+        bubble.className = "compliment-bubble";
+        bubble.textContent = compliments[index];
+        bubble.style.setProperty(
+          "--bubble-color",
+          bubbleColors[Math.floor(Math.random() * bubbleColors.length)]
+        );
+        complimentLayer.appendChild(bubble);
+
+        complimentBtn.disabled = true;
+
+        setTimeout(() => {
+          complimentBtn.disabled = false;
+          complimentBusy = false;
+        }, 1500);
+
+        setTimeout(() => bubble.remove(), 3400);
+      });
+
+      /* ==================== Появление секций ==================== */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((el) => {
+        revealObserver.observe(el);
+      });
+
+      /* ==================== Старт ==================== */
+      renderTask();
+    </script>
+  </body>
+</html>
